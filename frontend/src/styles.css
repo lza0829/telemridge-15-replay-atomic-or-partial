@@ -1,0 +1,273 @@
+:root {
+  --ink: #14201e;
+  --paper: #eef3ef;
+  --panel: #f7faf7;
+  --teal: #0b3d3a;
+  --teal-2: #14635e;
+  --lime: #c5e063;
+  --clay: #c47a4a;
+  --line: #c9d5ce;
+  --mute: #5a6b66;
+  --danger: #a33b2b;
+  --ok: #2f6b4f;
+  --rail: 220px;
+  --font: "DM Sans", "Segoe UI", sans-serif;
+  --display: "Syne", "DM Sans", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  min-height: 100%;
+  font-family: var(--font);
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 500px at 10% -10%, #d7ebe3 0%, transparent 55%),
+    radial-gradient(900px 420px at 100% 0%, #f0e2d2 0%, transparent 45%),
+    linear-gradient(160deg, #e8f0ea 0%, var(--paper) 48%, #e4ece6 100%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: var(--rail) 1fr;
+  min-height: 100vh;
+}
+
+.rail {
+  background: linear-gradient(180deg, var(--teal) 0%, #082e2c 100%);
+  color: #e8f2ee;
+  padding: 1.25rem 0.9rem 2rem;
+  border-right: 1px solid #0a2f2c;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+}
+
+.brand {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.85rem;
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+  margin: 0.2rem 0.4rem 0.35rem;
+}
+
+.brand-sub {
+  margin: 0 0.4rem 1.2rem;
+  font-size: 0.78rem;
+  color: #9fc4bc;
+  line-height: 1.35;
+}
+
+.nav a {
+  display: block;
+  padding: 0.48rem 0.7rem;
+  margin: 0.12rem 0;
+  border-radius: 8px;
+  color: #d5e8e3;
+  font-size: 0.92rem;
+  border: 1px solid transparent;
+}
+
+.nav a:hover {
+  background: rgba(197, 224, 99, 0.08);
+}
+
+.nav a.active {
+  background: var(--lime);
+  color: var(--teal);
+  font-weight: 700;
+  border-color: #b6d24c;
+}
+
+.main {
+  padding: 1.4rem 1.6rem 2.4rem;
+}
+
+.page-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.page-head h1 {
+  font-family: var(--display);
+  font-size: 1.55rem;
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+.page-head p {
+  margin: 0.25rem 0 0;
+  color: var(--mute);
+  font-size: 0.9rem;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  margin-bottom: 0.9rem;
+  box-shadow: 0 10px 30px rgba(20, 32, 30, 0.04);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+  color: var(--mute);
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.45rem 0.55rem;
+  min-width: 8rem;
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.48rem 0.95rem;
+  background: var(--teal);
+  color: #f3faf7;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #fff;
+  color: var(--teal);
+  border: 1px solid var(--teal-2);
+}
+
+button.danger {
+  background: var(--danger);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.45rem 0.4rem;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  color: var(--mute);
+  font-weight: 600;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: #dce8e2;
+  color: var(--teal);
+}
+
+.tag.warn {
+  background: #f3e0cf;
+  color: #8a4d28;
+}
+
+.tag.bad {
+  background: #f0d5d0;
+  color: var(--danger);
+}
+
+.tag.ok {
+  background: #d6ebe0;
+  color: var(--ok);
+}
+
+.mono {
+  font-variant-numeric: tabular-nums;
+  word-break: break-all;
+}
+
+.msg {
+  margin-top: 0.6rem;
+  font-size: 0.86rem;
+  color: var(--mute);
+}
+
+.msg.err {
+  color: var(--danger);
+}
+
+.hero-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.7rem;
+  margin-bottom: 0.9rem;
+}
+
+.stat {
+  background: linear-gradient(145deg, #123f3b, #0b3d3a);
+  color: #e7f4ef;
+  border-radius: 12px;
+  padding: 0.8rem 0.9rem;
+}
+
+.stat b {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.35rem;
+  color: var(--lime);
+}
+
+.stat span {
+  font-size: 0.78rem;
+  color: #9fc4bc;
+}
+
+@media (max-width: 860px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+  .rail {
+    position: relative;
+    height: auto;
+  }
+}

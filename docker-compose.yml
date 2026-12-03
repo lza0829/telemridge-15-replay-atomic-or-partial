@@ -1,0 +1,14 @@
+name: telemridge
+
+services:
+  api:
+    build: ./backend
+    ports: ["13100:13100"]
+    environment:
+      TELEMRIDGE_DB: /data/telemridge.db
+    volumes:
+      - ./data:/data
+  web:
+    build: ./frontend
+    ports: ["8100:80"]
+    depends_on: [api]
