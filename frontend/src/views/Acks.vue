@@ -23,6 +23,7 @@
             <th>端</th>
             <th>序</th>
             <th>云端引用</th>
+            <th>补传辰</th>
             <th>时间</th>
           </tr>
         </thead>
@@ -31,6 +32,7 @@
             <td>{{ a.device_name }}</td>
             <td>{{ a.seq }}</td>
             <td>{{ a.cloud_ref }}</td>
+            <td class="mono chen-cell" :title="a.chen || ''">{{ a.chen || "单笔登记" }}</td>
             <td class="mono">{{ a.at }}</td>
           </tr>
         </tbody>

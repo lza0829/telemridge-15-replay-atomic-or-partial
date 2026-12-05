@@ -40,6 +40,20 @@ def refresh_verify(conn: sqlite3.Connection) -> None:
         f"背压={pol['backpressure']};稀样每{pol['downsample_n']}条;"
         f"在线端={online};断线积压={pending};回执数={acked}"
     )
+    # 补传混合批口径尾注：对读脊的待补降幅/回执增量必须跟同一听法（整批原子）。
+    try:
+        last_batch = conn.execute(
+            "SELECT chen, mode, outcome, total, failed_n, device_id "
+            "FROM replay_batches ORDER BY id DESC LIMIT 1"
+        ).fetchone()
+    except sqlite3.OperationalError:
+        last_batch = None
+    if last_batch is not None:
+        proj += (
+            f";补传口径={last_batch['mode']};最近辰={last_batch['chen']};"
+            f"最近批次={last_batch['outcome']}(端{last_batch['device_id']},"
+            f"{last_batch['total']}条/失败{last_batch['failed_n']})"
+        )
     conn.execute("DELETE FROM verify_proj")
     conn.execute(
         "INSERT INTO verify_proj(kind, projection, at) VALUES (?,?,?)",

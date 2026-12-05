@@ -271,3 +271,132 @@ th {
     height: auto;
   }
 }
+
+/* 补传窗混合批对拍 */
+.fp {
+  color: var(--teal-2);
+  font-weight: 700;
+}
+
+.marker-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: #f0d5d0;
+  color: var(--danger);
+  border-radius: 6px;
+  padding: 0.08rem 0.35rem;
+  margin: 0 0.15rem;
+  font-size: 0.78rem;
+}
+
+.rule-hint {
+  line-height: 1.7;
+}
+
+.device-fp-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.55rem 0 0.7rem;
+}
+
+.device-fp {
+  font-size: 0.8rem;
+  color: var(--mute);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.22rem 0.7rem;
+}
+
+.push-row {
+  margin-top: 0.3rem;
+}
+
+.receipt {
+  border-color: #b6d24c;
+  background: linear-gradient(180deg, #fbfdf4 0%, var(--panel) 40%);
+}
+
+.receipt-head {
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.chen {
+  font-size: 0.78rem;
+  color: var(--teal);
+  max-width: 26rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chen-cell {
+  max-width: 15rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--teal-2);
+  font-size: 0.78rem;
+}
+
+.receipt-msg {
+  margin: 0.55rem 0 0.7rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.kv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.6rem;
+}
+
+.kv {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.55rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.kv b {
+  font-family: var(--display);
+  font-size: 1.25rem;
+}
+
+.kv span {
+  font-size: 0.74rem;
+  color: var(--mute);
+  line-height: 1.35;
+}
+
+.ok-text {
+  color: var(--ok);
+}
+
+.bad-text {
+  color: var(--danger);
+}
+
+.mute-text {
+  color: var(--mute);
+}
+
+.seq-lines {
+  margin-top: 0.6rem;
+  border-top: 1px dashed var(--line);
+  padding-top: 0.5rem;
+}
+
+.seq-lines .msg {
+  margin: 0.2rem 0;
+}
+
+.fp-small {
+  font-size: 0.76rem;
+  color: var(--mute);
+  white-space: nowrap;
+}

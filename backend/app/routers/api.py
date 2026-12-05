@@ -4,6 +4,7 @@ from pydantic import BaseModel, Field
 from app.db import db
 from app.services.common import now, row_dict
 from app.services import telem
+from app.services import replay
 
 router = APIRouter()
 
@@ -193,44 +194,28 @@ def replay_window():
             "SELECT b.*, d.name AS device_name FROM buffer_rows b "
             "JOIN devices d ON d.id=b.device_id WHERE b.status='待补' ORDER BY b.id"
         ).fetchall()
+        fp = replay.window_fingerprint(conn)
         return {
             "replay_window_sec": pol["replay_window_sec"],
+            "commit_mode": replay.REPLAY_MODE,
+            "fail_markers": list(replay.FAIL_MARKERS),
             "pending": [row_dict(r) for r in pending],
+            "fingerprint": fp["fingerprint"],
+            "pending_count": fp["pending_count"],
+            "by_device": fp["by_device"],
         }
+
+
+@router.get("/补传窗/批次")
+def replay_batches(device_id: int | None = None):
+    with db() as conn:
+        return replay.list_batches(conn, device_id=device_id)
 
 
 @router.post("/补传窗/推送")
 def replay_push(body: DeviceIn):
     with db() as conn:
-        pol = telem.get_policy(conn)
-        rows = conn.execute(
-            "SELECT * FROM buffer_rows WHERE device_id=? AND status='待补' ORDER BY seq",
-            (body.device_id,),
-        ).fetchall()
-        sent = 0
-        for r in rows:
-            conn.execute(
-                "UPDATE buffer_rows SET status='已发' WHERE id=?",
-                (r["id"],),
-            )
-            conn.execute(
-                "INSERT INTO acks(device_id, seq, cloud_ref, at) VALUES (?,?,?,?)",
-                (r["device_id"], r["seq"], f"补传-{r['seq']}", now()),
-            )
-            sent += 1
-        conn.execute(
-            "UPDATE disconnects SET pending=0, since=NULL WHERE device_id=?",
-            (body.device_id,),
-        )
-        conn.execute(
-            "UPDATE devices SET online='是', last_seen=? WHERE id=?",
-            (now(), body.device_id),
-        )
-        telem.add_event(
-            conn, body.device_id, "补传", f"sent={sent}|window={pol['replay_window_sec']}"
-        )
-        telem.refresh_verify(conn)
-        return {"ok": True, "sent": sent}
+        return replay.push_replay(conn, body.device_id)
 
 
 @router.get("/回执核")
